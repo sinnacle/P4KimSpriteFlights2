@@ -1066,6 +1066,7 @@ MonoBehaviour:
   maxSpeed: 5
   boosterFlame: {fileID: 420941511}
   uiDocument: {fileID: 1433058137}
+  explosionEffect: {fileID: 1111918648225518084, guid: 5285070f0f1c40444888d52f0e2273b5, type: 3}
 --- !u!1001 &1391947123
 PrefabInstance:
   m_ObjectHideFlags: 0

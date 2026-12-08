@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
@@ -13,12 +14,17 @@ public class PlayerController : MonoBehaviour
     public GameObject boosterFlame;
     public UIDocument uiDocument;
     private Label scoreText;
+    private Button restartButton;
+    public GameObject explosionEffect;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
+        restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
+        restartButton.style.display = DisplayStyle.None;
+        restartButton.clicked += ReloadScene;
     }
 
     // Update is called once per frame
@@ -29,7 +35,8 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Score: " + score);
         scoreText.text = "Score: " + score;
 
-        if (Mouse.current.leftButton.isPressed) {
+        if (Mouse.current.leftButton.isPressed)
+        {
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 boosterFlame.SetActive(true);
@@ -56,5 +63,19 @@ public class PlayerController : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         Destroy(gameObject);
+        Instantiate(explosionEffect, transform.position, transform.rotation);
+        restartButton.style.display = DisplayStyle.Flex;
+        Vector2 contactPoint = collision.GetContact(0).point; 
+        GameObject bounceEffect = Instantiate(explosionEffect, contactPoint, Quaternion.identity);
+
+    // Destroy the effect after 1 second
+        Destroy(bounceEffect, 1f);
+
+    }
+
+    void ReloadScene()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
     }
 }
